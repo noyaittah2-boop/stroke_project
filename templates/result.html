@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 420px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        .risk {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .low {
+            color: green;
+        }
+
+        .high {
+            color: red;
+        }
+
+        .prob {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Stroke Risk Result</h2>
+
+    {% if prediction == 1 %}
+        <div class="risk high">High Risk ⚠️</div>
+    {% else %}
+        <div class="risk low">Low Risk ✅</div>
+    {% endif %}
+
+    <div class="prob">
+        Probability: {{ prob }}
+    </div>
+
+    <a href="/">Try Again</a>
+
+</div>
+
+</body>
+</html>
